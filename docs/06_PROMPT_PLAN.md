@@ -16,7 +16,7 @@
 - [x] **0.2** Prompt: "Create `src/core/constants.py`, `src/core/exceptions.py`, `src/core/logger_config.py` per coding standards doc. Add unit test confirming logger writes to `logs/app.log`."
 
 ## Phase 1 — Domain Layer
-- [ ] **1.1** Prompt: "Create Domain entities: `Employee`, `AttendanceRecord`, `LeaveRecord`, `AdminUser` in `src/domain/entities/` as plain dataclasses, type-hinted, zero external imports. Add unit tests for entity creation/validation."
+- [x] **1.1** Prompt: "Create Domain entities: `Employee`, `AttendanceRecord`, `LeaveRecord`, `AdminUser` in `src/domain/entities/` as plain dataclasses, type-hinted, zero external imports. Add unit tests for entity creation/validation."
 - [ ] **1.2** Prompt: "Create repository interfaces (`ABC`) in `src/domain/interfaces/`: `IEmployeeRepository`, `IAttendanceRepository`, `IAuthRepository`, `IReportGenerator`. Define method signatures only, no implementation."
 - [ ] **1.3** Prompt: "Create `CLCalculator` in `src/domain/services/cl_calculator.py`. Pure function: input = list of leave records for a year, output = {used, remaining, converted_to_lop: bool, lop_count}. Max CL = `constants.MAX_CL_PER_YEAR` (12). Write exhaustive unit tests: 0 CL, 11 CL, 12 CL, 13 CL (1 LOP), 15 CL (3 LOP)."
 
