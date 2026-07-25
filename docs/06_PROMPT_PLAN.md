@@ -13,7 +13,7 @@
 
 ## Phase 0 — Project Skeleton
 - [x] **0.1** Prompt: "Create folder structure exactly as defined in `docs/05_FOLDER_STRUCTURE.md`. Add empty `__init__.py` where needed. Create `requirements.txt` with PyQt5, reportlab, pyinstaller, bcrypt, pytest. Initialize git repo, add `.gitignore` (data/, logs/, __pycache__, *.pyc, dist/, build/)."
-- [ ] **0.2** Prompt: "Create `src/core/constants.py`, `src/core/exceptions.py`, `src/core/logger_config.py` per coding standards doc. Add unit test confirming logger writes to `logs/app.log`."
+- [x] **0.2** Prompt: "Create `src/core/constants.py`, `src/core/exceptions.py`, `src/core/logger_config.py` per coding standards doc. Add unit test confirming logger writes to `logs/app.log`."
 
 ## Phase 1 — Domain Layer
 - [ ] **1.1** Prompt: "Create Domain entities: `Employee`, `AttendanceRecord`, `LeaveRecord`, `AdminUser` in `src/domain/entities/` as plain dataclasses, type-hinted, zero external imports. Add unit tests for entity creation/validation."
