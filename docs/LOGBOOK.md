@@ -4,14 +4,26 @@
 This is the ONLY file you need to read to resume work. Do not re-scan entire repo.
 
 ## Current Status
-- Last completed step: Phase 1.2
-- Next step to do: Phase 1.3 (see docs/06_PROMPT_PLAN.md)
+- Last completed step: Phase 1.3
+- Next step to do: Phase 2.1 (see docs/06_PROMPT_PLAN.md)
 
 ## Architecture Snapshot
-- Layers implemented so far: Domain (entities, interfaces), Core (constants, exceptions, logger config)
+- Layers implemented so far: Domain (entities, interfaces, services), Core (constants, exceptions, logger config)
 - Folder structure: matches docs/05_FOLDER_STRUCTURE.md — no deviations
 
 ## Log Entries (newest on top)
+
+### [Phase 1.3] — 2026-07-25
+- What was built: `CLCalculator` domain service to compute Casual Leave balances and overflow to LOP.
+- Key decisions:
+  - Process records chronologically by sorting by `date_str` to accurately determine which leave requests cause the overflow past the 12 CL/year limit.
+  - Added a `# ponytail:` comment documenting that the service assumes single-employee and single-year filtered data (upgrade path is batching/grouping).
+- Tests run:
+  - `tests/domain/test_cl_calculator.py` (6 test cases covering 0, 11, 12, 13, 15 CL and mixed CL/LOP cases) — passed.
+- Issues/blockers: None.
+- Files touched:
+  - [src/domain/services/cl_calculator.py](file:///e:/ATTENDANCE%20MANAGEMENT/src/domain/services/cl_calculator.py)
+  - [tests/domain/test_cl_calculator.py](file:///e:/ATTENDANCE%20MANAGEMENT/tests/domain/test_cl_calculator.py)
 
 ### [Phase 1.2] — 2026-07-25
 - What was built: Abstract repository and report generator interfaces (`IEmployeeRepository`, `IAttendanceRepository`, `IAuthRepository`, `IReportGenerator`).

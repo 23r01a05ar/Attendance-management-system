@@ -18,7 +18,7 @@
 ## Phase 1 — Domain Layer
 - [x] **1.1** Prompt: "Create Domain entities: `Employee`, `AttendanceRecord`, `LeaveRecord`, `AdminUser` in `src/domain/entities/` as plain dataclasses, type-hinted, zero external imports. Add unit tests for entity creation/validation."
 - [x] **1.2** Prompt: "Create repository interfaces (`ABC`) in `src/domain/interfaces/`: `IEmployeeRepository`, `IAttendanceRepository`, `IAuthRepository`, `IReportGenerator`. Define method signatures only, no implementation."
-- [ ] **1.3** Prompt: "Create `CLCalculator` in `src/domain/services/cl_calculator.py`. Pure function: input = list of leave records for a year, output = {used, remaining, converted_to_lop: bool, lop_count}. Max CL = `constants.MAX_CL_PER_YEAR` (12). Write exhaustive unit tests: 0 CL, 11 CL, 12 CL, 13 CL (1 LOP), 15 CL (3 LOP)."
+- [x] **1.3** Prompt: "Create `CLCalculator` in `src/domain/services/cl_calculator.py`. Pure function: input = list of leave records for a year, output = {used, remaining, converted_to_lop: bool, lop_count}. Max CL = `constants.MAX_CL_PER_YEAR` (12). Write exhaustive unit tests: 0 CL, 11 CL, 12 CL, 13 CL (1 LOP), 15 CL (3 LOP)."
 
 ## Phase 2 — Infrastructure: Database
 - [ ] **2.1** Prompt: "Create `src/infrastructure/database/schema.sql` with tables: employees, attendance_records, leave_records, admin_users, audit_log. Include unique constraints (employee_id+date on attendance), foreign keys, indexes on date/employee_id."
