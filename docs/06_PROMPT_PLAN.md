@@ -21,7 +21,7 @@
 - [x] **1.3** Prompt: "Create `CLCalculator` in `src/domain/services/cl_calculator.py`. Pure function: input = list of leave records for a year, output = {used, remaining, converted_to_lop: bool, lop_count}. Max CL = `constants.MAX_CL_PER_YEAR` (12). Write exhaustive unit tests: 0 CL, 11 CL, 12 CL, 13 CL (1 LOP), 15 CL (3 LOP)."
 
 ## Phase 2 — Infrastructure: Database
-- [ ] **2.1** Prompt: "Create `src/infrastructure/database/schema.sql` with tables: employees, attendance_records, leave_records, admin_users, audit_log. Include unique constraints (employee_id+date on attendance), foreign keys, indexes on date/employee_id."
+- [x] **2.1** Prompt: "Create `src/infrastructure/database/schema.sql` with tables: employees, attendance_records, leave_records, admin_users, audit_log. Include unique constraints (employee_id+date on attendance), foreign keys, indexes on date/employee_id."
 - [ ] **2.2** Prompt: "Create `DatabaseConnection` class — opens SQLite at `data/attendance.db`, enables WAL mode + foreign_keys=ON, runs schema.sql if tables don't exist, exposes context-manager `get_connection()`. Add integration test using temp file DB."
 - [ ] **2.3** Prompt: "Implement `SqliteEmployeeRepository`, `SqliteAttendanceRepository`, `SqliteAuthRepository` implementing their Domain interfaces. All queries parameterized (no string concat). Add integration tests for CRUD + unique constraint violations."
 

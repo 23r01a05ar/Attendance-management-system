@@ -4,14 +4,26 @@
 This is the ONLY file you need to read to resume work. Do not re-scan entire repo.
 
 ## Current Status
-- Last completed step: Phase 1.3
-- Next step to do: Phase 2.1 (see docs/06_PROMPT_PLAN.md)
+- Last completed step: Phase 2.1
+- Next step to do: Phase 2.2 (see docs/06_PROMPT_PLAN.md)
 
 ## Architecture Snapshot
-- Layers implemented so far: Domain (entities, interfaces, services), Core (constants, exceptions, logger config)
+- Layers implemented so far: Domain (entities, interfaces, services), Core (constants, exceptions, logger config), Infrastructure (database schema)
 - Folder structure: matches docs/05_FOLDER_STRUCTURE.md — no deviations
 
 ## Log Entries (newest on top)
+
+### [Phase 2.1] — 2026-07-25
+- What was built: `src/infrastructure/database/schema.sql` database schema definition.
+- Key decisions:
+  - Modeled BOOLEAN fields as INTEGER (0/1) for SQLite compatibility.
+  - Used composite primary keys on `attendance_records` to enforce the unique constraint (employee_id, date).
+  - Used unique constraints on `leave_records` (employee_id, date) to prevent duplicate leaves per day.
+  - Added indexes on `date` and `employee_id` columns across attendance and leave tables to optimize query speeds for dashboards and reports.
+- Tests run: None (scaffolding schema.sql verified in next step 2.2).
+- Issues/blockers: None.
+- Files touched:
+  - [src/infrastructure/database/schema.sql](file:///e:/ATTENDANCE%20MANAGEMENT/src/infrastructure/database/schema.sql)
 
 ### [Phase 1.3] — 2026-07-25
 - What was built: `CLCalculator` domain service to compute Casual Leave balances and overflow to LOP.
