@@ -4,14 +4,28 @@
 This is the ONLY file you need to read to resume work. Do not re-scan entire repo.
 
 ## Current Status
-- Last completed step: Phase 2.1
-- Next step to do: Phase 2.2 (see docs/06_PROMPT_PLAN.md)
+- Last completed step: Phase 2.2
+- Next step to do: Phase 2.3 (see docs/06_PROMPT_PLAN.md)
 
 ## Architecture Snapshot
-- Layers implemented so far: Domain (entities, interfaces, services), Core (constants, exceptions, logger config), Infrastructure (database schema)
+- Layers implemented so far: Domain (entities, interfaces, services), Core (constants, exceptions, logger config), Infrastructure (database schema, database connection)
 - Folder structure: matches docs/05_FOLDER_STRUCTURE.md — no deviations
 
 ## Log Entries (newest on top)
+
+### [Phase 2.2] — 2026-07-25
+- What was built: `DatabaseConnection` connection manager and its integration tests.
+- Key decisions:
+  - Enabled WAL journal mode and foreign key constraints on every connection via context manager setup.
+  - Implemented automatic schema bootstrapping by reading and running `schema.sql` if key tables are missing during initialization.
+  - Updated context manager exception handling to catch all exceptions during transaction execution, triggering an explicit rollback to prevent partial writes.
+  - Used pytest's `tmp_path` fixture for integration testing to isolate environment testing.
+- Tests run:
+  - `tests/infrastructure/test_database_connection.py` (3 integration test cases covering initialization/setup, commits, and rollbacks on error) — passed.
+- Issues/blockers: None.
+- Files touched:
+  - [src/infrastructure/database/database_connection.py](file:///e:/ATTENDANCE MANAGEMENT/src/infrastructure/database/database_connection.py)
+  - [tests/infrastructure/test_database_connection.py](file:///e:/ATTENDANCE MANAGEMENT/tests/infrastructure/test_database_connection.py)
 
 ### [Phase 2.1] — 2026-07-25
 - What was built: `src/infrastructure/database/schema.sql` database schema definition.

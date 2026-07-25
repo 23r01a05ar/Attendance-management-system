@@ -22,7 +22,7 @@
 
 ## Phase 2 — Infrastructure: Database
 - [x] **2.1** Prompt: "Create `src/infrastructure/database/schema.sql` with tables: employees, attendance_records, leave_records, admin_users, audit_log. Include unique constraints (employee_id+date on attendance), foreign keys, indexes on date/employee_id."
-- [ ] **2.2** Prompt: "Create `DatabaseConnection` class — opens SQLite at `data/attendance.db`, enables WAL mode + foreign_keys=ON, runs schema.sql if tables don't exist, exposes context-manager `get_connection()`. Add integration test using temp file DB."
+- [x] **2.2** Prompt: "Create `DatabaseConnection` class — opens SQLite at `data/attendance.db`, enables WAL mode + foreign_keys=ON, runs schema.sql if tables don't exist, exposes context-manager `get_connection()`. Add integration test using temp file DB."
 - [ ] **2.3** Prompt: "Implement `SqliteEmployeeRepository`, `SqliteAttendanceRepository`, `SqliteAuthRepository` implementing their Domain interfaces. All queries parameterized (no string concat). Add integration tests for CRUD + unique constraint violations."
 
 ## Phase 3 — Application: Auth
