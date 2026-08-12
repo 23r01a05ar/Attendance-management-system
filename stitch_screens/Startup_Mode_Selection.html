@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendance Management System - Startup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#005ac2",
+                        "on-surface": "#191b23",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "outline": "#727785",
+                        "secondary": "#545f73",
+                        "tertiary-container": "#b75b00",
+                        "primary-container": "#2170e4",
+                        "on-surface-variant": "#424754",
+                        "surface-variant": "#e1e2ec",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-high": "#e6e7f2",
+                        "on-primary-fixed": "#001a42",
+                        "on-secondary-container": "#586377",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "surface-container-highest": "#e1e2ec",
+                        "background": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "outline-variant": "#c2c6d6",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f3fd",
+                        "primary": "#0058be",
+                        "secondary-container": "#d5e0f8",
+                        "surface": "#f9f9ff",
+                        "inverse-primary": "#adc6ff",
+                        "secondary-fixed": "#d8e3fb",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2e3038",
+                        "tertiary-fixed": "#ffdcc6",
+                        "inverse-on-surface": "#eff0fa",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#924700",
+                        "surface-container": "#ecedf7",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-dim": "#d8d9e3",
+                        "on-background": "#191b23",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "row_height_standard": "40px",
+                        "sidebar_width": "240px",
+                        "panel_gap": "16px",
+                        "container_padding": "24px",
+                        "internal_padding": "12px",
+                        "row_height_dense": "32px"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"],
+                        "display": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background h-screen flex flex-col overflow-hidden font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Custom Window Title Bar -->
+<div class="h-8 bg-surface-container-lowest flex justify-between items-center select-none border-b border-outline-variant">
+<div class="flex items-center gap-2 px-3">
+<span class="material-symbols-outlined text-[16px] text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-label-caps text-on-surface">Attendance Management System</span>
+</div>
+<div class="flex h-full">
+<button class="px-4 hover:bg-surface-variant transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<button class="px-4 hover:bg-surface-variant transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">check_box_outline_blank</span>
+</button>
+<button class="px-4 hover:bg-error hover:text-on-error transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center bg-[#f1f5f9] p-container_padding">
+<div class="w-full max-w-[640px] bg-surface-container-lowest border border-outline-variant rounded shadow-[0_2px_4px_rgba(0,0,0,0.1)] p-8 flex flex-col items-center">
+<div class="mb-8 text-center flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-display" data-weight="fill" style="font-variation-settings: 'FILL' 1;">badge</span>
+</div>
+<h1 class="font-display text-display text-on-surface mb-2">Welcome to Attendance Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Choose how you want to continue.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-panel_gap w-full">
+<!-- Employee Action -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all duration-200 text-center focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent rounded">
+<span class="material-symbols-outlined text-[48px] text-secondary group-hover:text-primary mb-4 transition-colors">person</span>
+<span class="font-headline text-headline text-on-surface mb-1">EMPLOYEE</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mark your attendance</span>
+</button>
+<!-- Admin Action -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all duration-200 text-center focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent rounded">
+<span class="material-symbols-outlined text-[48px] text-secondary group-hover:text-primary mb-4 transition-colors">admin_panel_settings</span>
+<span class="font-headline text-headline text-on-surface mb-1">ADMIN</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Manage attendance system</span>
+</button>
+</div>
+<div class="mt-8 text-center">
+<p class="font-label-caps text-label-caps text-outline">VERSION 2.4.1 • ENTERPRISE EDITION</p>
+</div>
+</div>
+</main>
+</body></html>

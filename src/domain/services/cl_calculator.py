@@ -8,7 +8,7 @@ from src.domain.entities.leave_record import LeaveRecord
 def calculate_cl_balance(leave_records: List[LeaveRecord]) -> Dict[str, Any]:
     """Calculates CL usage, remaining balance, and LOP conversion.
 
-    # ponytail: assumes caller filters leave_records to a single employee and calendar year.
+    # ponytail: assumes caller filters leave_records to a single employee and calendar year. ceiling: Supports calculations for only one employee and one calendar year. trigger: Refactor only if batch processing or multi-year calculations are introduced. upgrade: Group leave records by employee and year before calculation.
     # Upgrade path: Group by employee_id and extract year from date_str if batch processing is needed.
 
     Args:

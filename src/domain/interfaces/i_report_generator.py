@@ -2,8 +2,6 @@
 
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any
-from src.domain.entities.employee import Employee
-from src.domain.entities.attendance_record import AttendanceRecord
 
 
 class IReportGenerator(ABC):
@@ -12,21 +10,50 @@ class IReportGenerator(ABC):
     @abstractmethod
     def generate_report(
         self,
-        employee: Employee,
         start_date: str,
         end_date: str,
         summary: Dict[str, Any],
-        records: List[AttendanceRecord],
+        records: List[Dict[str, Any]],
         output_path: str,
     ) -> None:
-        """Generates a PDF report for a given employee and date range.
+        """Generates a report.
 
         Args:
-            employee: The Employee entity.
-            start_date: The start date of the report range (YYYY-MM-DD).
-            end_date: The end date of the report range (YYYY-MM-DD).
-            summary: A dictionary of compiled statistics (e.g. attendance percentage, leave counts).
-            records: A list of AttendanceRecord entities in the range.
-            output_path: The filesystem path where the PDF will be saved.
+            start_date: The start date string.
+            end_date: The end date string.
+            summary: Dictionary containing summary statistics.
+            records: List of dictionary records.
+            output_path: The file path to save the report to.
         """
-        pass
+
+    @abstractmethod
+    def generate_annual_calendar_report(
+        self,
+        year: int,
+        reports_data: List[Dict[str, Any]],
+        output_path: str,
+    ) -> None:
+        """Generates an annual calendar report.
+        
+        Args:
+            year: The year.
+            reports_data: List of dictionary containing 'summary' and 'records' for each employee.
+            output_path: The file path.
+        """
+
+    @abstractmethod
+    def generate_monthly_calendar_report(
+        self,
+        year: int,
+        month: int,
+        reports_data: List[Dict[str, Any]],
+        output_path: str,
+    ) -> None:
+        """Generates a monthly calendar report.
+        
+        Args:
+            year: The year.
+            month: The month.
+            reports_data: List of dictionary containing 'summary' and 'records' for each employee.
+            output_path: The file path.
+        """

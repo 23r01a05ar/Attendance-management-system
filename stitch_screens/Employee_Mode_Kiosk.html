@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Mode (Kiosk) - Attendance Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#005ac2",
+                      "on-surface": "#191b23",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "outline": "#727785",
+                      "secondary": "#545f73",
+                      "tertiary-container": "#b75b00",
+                      "primary-container": "#2170e4",
+                      "on-surface-variant": "#424754",
+                      "surface-variant": "#e1e2ec",
+                      "on-primary-container": "#fefcff",
+                      "surface-container-high": "#e6e7f2",
+                      "on-primary-fixed": "#001a42",
+                      "on-secondary-container": "#586377",
+                      "secondary-fixed-dim": "#bcc7de",
+                      "surface-container-highest": "#e1e2ec",
+                      "background": "#f9f9ff",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-fixed-variant": "#004395",
+                      "on-secondary-fixed-variant": "#3c475a",
+                      "outline-variant": "#c2c6d6",
+                      "on-secondary-fixed": "#111c2d",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f2f3fd",
+                      "primary": "#0058be",
+                      "secondary-container": "#d5e0f8",
+                      "surface": "#f9f9ff",
+                      "inverse-primary": "#adc6ff",
+                      "secondary-fixed": "#d8e3fb",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2e3038",
+                      "tertiary-fixed": "#ffdcc6",
+                      "inverse-on-surface": "#eff0fa",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#924700",
+                      "surface-container": "#ecedf7",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-fixed": "#311400",
+                      "surface-dim": "#d8d9e3",
+                      "on-background": "#191b23",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "on-tertiary-container": "#fffbff",
+                      "primary-fixed": "#d8e2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "row_height_standard": "40px",
+                      "sidebar_width": "240px",
+                      "panel_gap": "16px",
+                      "container_padding": "24px",
+                      "internal_padding": "12px",
+                      "row_height_dense": "32px"
+              },
+              "fontFamily": {
+                      "mono-data": [
+                              "\"ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace\""
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "mono-data": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+      </script>
+</head>
+<body class="h-full bg-background text-on-background font-body-md overflow-hidden flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- Window Title Bar -->
+<div class="h-8 bg-surface-container-highest border-b border-outline-variant flex items-center justify-between px-4 select-none shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">fact_check</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Attendance Pro - Kiosk Mode</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-on-surface">remove</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-on-surface">crop_square</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error">close</span>
+</div>
+</div>
+<!-- Main Kiosk Area -->
+<div class="flex-1 flex items-center justify-center p-8 bg-surface-dim relative overflow-hidden">
+<!-- Subtle Background Pattern/Asset (Atmospheric) -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" data-alt="A highly abstract, light-mode desktop background pattern featuring extremely subtle geometric grids and faint isometric lines. The color palette is strictly white and pale grey. No distinct objects. Clean, corporate, minimalist aesthetic suitable for an enterprise login screen background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNlVMQr2jr1XqNHvsKNW2R4JOFV5Sfzy2YY0u47DXGuWzZZWoZhdWFp-sdX7lSPY778PiZAXCTUw0AqDqlEPPxlyz8gfxkT6XfrBX7463k7jhx91B81BZLD4ccRs8tul8cVqYwYldL4N0rR2Fvl-BLR1q0_uvn98cUTrxExwU9G82UOdsdIl3lPYKZYNEjHLmj9r3yqgtz1GRPCGYHBBbvNNe94ceBTbUwEh-amXrvyKb2CyPFQ-6bpQ')"></div>
+<!-- Kiosk Card -->
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.05)] rounded-lg flex flex-col z-10">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant text-center space-y-2">
+<div class="w-16 h-16 bg-surface-container-highest rounded-full flex items-center justify-center mx-auto mb-4 border border-outline-variant">
+<span class="material-symbols-outlined text-[32px] text-primary">badge</span>
+</div>
+<h1 class="font-display text-display text-on-surface">Mark Attendance</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Please enter your ID to register your current status.</p>
+</div>
+<!-- Form Body -->
+<div class="p-6 space-y-6">
+<!-- Employee ID Field -->
+<div class="space-y-1.5">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase" for="employee-id">Employee ID</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">person</span>
+<input class="w-full h-10 pl-10 pr-3 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-body-md text-on-surface transition-colors" id="employee-id" placeholder="Enter Employee ID" type="text"/>
+</div>
+</div>
+<!-- Status Field -->
+<div class="space-y-1.5">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase" for="status">Status</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">how_to_reg</span>
+<select class="w-full h-10 pl-10 pr-8 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-body-md text-on-surface appearance-none transition-colors" id="status">
+<option selected="" value="present">Present</option>
+<option value="absent">Absent</option>
+<option value="leave">Leave</option>
+<option value="half_day">Half Day</option>
+<option value="td">TD</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">arrow_drop_down</span>
+</div>
+<!-- Small status indicator helper (simulated) -->
+<div class="flex items-center gap-2 mt-2 pl-1">
+<div class="w-2 h-2 rounded-full bg-[#22c55e]" id="status-indicator"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="status-helper-text">Ready to mark as Present</span>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 bg-surface-container-lowest border-t border-outline-variant flex flex-col gap-3 rounded-b-lg">
+<button class="w-full h-10 bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-title-md text-title-md rounded flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                    Record Attendance
+                </button>
+<button class="w-full h-10 bg-transparent border border-outline-variant hover:bg-surface-container-highest text-on-surface font-title-md text-title-md rounded flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    Back to Modes
+                </button>
+</div>
+</div>
+<!-- Live Clock (Atmospheric Detail) -->
+<div class="absolute bottom-6 right-6 text-right">
+<div class="font-mono-data text-mono-data text-on-surface-variant tracking-wider">08:45:22 AM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">October 24, 2023</div>
+</div>
+</div>
+<script>
+        // Simple logic for the status indicator color
+        const statusSelect = document.getElementById('status');
+        const indicator = document.getElementById('status-indicator');
+        const helperText = document.getElementById('status-helper-text');
+
+        statusSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            // Reset classes
+            indicator.className = 'w-2 h-2 rounded-full';
+            
+            switch(val) {
+                case 'present':
+                    indicator.classList.add('bg-[#22c55e]');
+                    helperText.textContent = 'Ready to mark as Present';
+                    break;
+                case 'absent':
+                    indicator.classList.add('bg-[#ef4444]');
+                    helperText.textContent = 'Will be marked Absent';
+                    break;
+                case 'leave':
+                    indicator.classList.add('bg-[#0f766e]'); // Dark cyan/green for leave
+                    helperText.textContent = 'Applying Leave status';
+                    break;
+                case 'half_day':
+                    indicator.classList.add('bg-[#eab308]'); // Yellow
+                    helperText.textContent = 'Marking Half Day';
+                    break;
+                case 'td':
+                    indicator.classList.add('bg-[#065f46]'); // Dark green as requested for TD
+                    helperText.textContent = 'Tour of Duty (TD)';
+                    break;
+            }
+        });
+    </script>
+</body></html>

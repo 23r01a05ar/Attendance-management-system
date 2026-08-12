@@ -16,7 +16,6 @@ class IAttendanceRepository(ABC):
         Args:
             record: The AttendanceRecord entity to save.
         """
-        pass
 
     @abstractmethod
     def get_attendance(self, employee_id: str, date_str: str) -> Optional[AttendanceRecord]:
@@ -29,7 +28,6 @@ class IAttendanceRepository(ABC):
         Returns:
             The AttendanceRecord entity if found, otherwise None.
         """
-        pass
 
     @abstractmethod
     def get_attendance_for_date(self, date_str: str) -> List[AttendanceRecord]:
@@ -41,7 +39,6 @@ class IAttendanceRepository(ABC):
         Returns:
             A list of AttendanceRecord entities.
         """
-        pass
 
     @abstractmethod
     def get_attendance_range(self, employee_id: str, start_date: str, end_date: str) -> List[AttendanceRecord]:
@@ -55,7 +52,17 @@ class IAttendanceRepository(ABC):
         Returns:
             A list of AttendanceRecord entities.
         """
-        pass
+
+    @abstractmethod
+    def get_leaves_by_date(self, date_str: str) -> list[LeaveRecord]:
+        """Retrieves all leave records for a specific date.
+
+        Args:
+            date_str: The date to query.
+
+        Returns:
+            A list of LeaveRecord entities.
+        """
 
     @abstractmethod
     def save_leave(self, record: LeaveRecord) -> None:
@@ -64,7 +71,6 @@ class IAttendanceRepository(ABC):
         Args:
             record: The LeaveRecord entity to save.
         """
-        pass
 
     @abstractmethod
     def get_leave_records_by_year(self, employee_id: str, year: int) -> List[LeaveRecord]:
@@ -77,7 +83,6 @@ class IAttendanceRepository(ABC):
         Returns:
             A list of LeaveRecord entities.
         """
-        pass
 
     @abstractmethod
     def delete_leave(self, employee_id: str, date_str: str) -> None:
@@ -87,4 +92,29 @@ class IAttendanceRepository(ABC):
             employee_id: The ID of the employee.
             date_str: The date string (YYYY-MM-DD).
         """
-        pass
+
+    @abstractmethod
+    def get_all_attendance_history(self, start_date: str, end_date: str, employee_id: Optional[str] = None) -> List[AttendanceRecord]:
+        """Retrieves attendance records for all employees or a specific employee within a date range.
+
+        Args:
+            start_date: Start date string.
+            end_date: End date string.
+            employee_id: Optional employee ID filter.
+
+        Returns:
+            A list of AttendanceRecord entities.
+        """
+
+    @abstractmethod
+    def get_all_leaves_history(self, start_date: str, end_date: str, employee_id: Optional[str] = None) -> List[LeaveRecord]:
+        """Retrieves leave records for all employees or a specific employee within a date range.
+
+        Args:
+            start_date: Start date string.
+            end_date: End date string.
+            employee_id: Optional employee ID filter.
+
+        Returns:
+            A list of LeaveRecord entities.
+        """

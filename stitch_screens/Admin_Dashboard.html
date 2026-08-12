@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - Attendance Management System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#005ac2",
+                      "on-surface": "#191b23",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "outline": "#727785",
+                      "secondary": "#545f73",
+                      "tertiary-container": "#b75b00",
+                      "primary-container": "#2170e4",
+                      "on-surface-variant": "#424754",
+                      "surface-variant": "#e1e2ec",
+                      "on-primary-container": "#fefcff",
+                      "surface-container-high": "#e6e7f2",
+                      "on-primary-fixed": "#001a42",
+                      "on-secondary-container": "#586377",
+                      "secondary-fixed-dim": "#bcc7de",
+                      "surface-container-highest": "#e1e2ec",
+                      "background": "#f9f9ff",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-fixed-variant": "#004395",
+                      "on-secondary-fixed-variant": "#3c475a",
+                      "outline-variant": "#c2c6d6",
+                      "on-secondary-fixed": "#111c2d",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f2f3fd",
+                      "primary": "#0058be",
+                      "secondary-container": "#d5e0f8",
+                      "surface": "#f9f9ff",
+                      "inverse-primary": "#adc6ff",
+                      "secondary-fixed": "#d8e3fb",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2e3038",
+                      "tertiary-fixed": "#ffdcc6",
+                      "inverse-on-surface": "#eff0fa",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#924700",
+                      "surface-container": "#ecedf7",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-fixed": "#311400",
+                      "surface-dim": "#d8d9e3",
+                      "on-background": "#191b23",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "on-tertiary-container": "#fffbff",
+                      "primary-fixed": "#d8e2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "row_height_standard": "40px",
+                      "sidebar_width": "240px",
+                      "panel_gap": "16px",
+                      "container_padding": "24px",
+                      "internal_padding": "12px",
+                      "row_height_dense": "32px"
+              },
+              "fontFamily": {
+                      "mono-data": [
+                              "\"ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace\""
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "mono-data": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Fixed layout specifics */
+        body {
+            background-color: #f1f5f9;
+        }
+        .sidebar-bg {
+            background-color: #1e293b;
+        }
+        .main-canvas-bg {
+            background-color: #f1f5f9;
+        }
+        .card-bg {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+        }
+        
+        /* Table density styles */
+        .dense-table th, .dense-table td {
+            height: 32px;
+            padding: 0 12px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-background h-screen w-full flex overflow-hidden bg-[#f1f5f9]">
+<!-- SideNavBar -->
+<nav class="w-sidebar_width h-full fixed left-0 top-0 border-r border-outline-variant sidebar-bg flex flex-col py-container_padding z-40">
+<div class="px-container_padding mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary font-bold">AP</div>
+<div>
+<h1 class="font-headline text-headline text-on-primary-fixed text-white font-bold leading-tight">Attendance Pro</h1>
+<p class="font-label-caps text-label-caps text-secondary-fixed-dim">Enterprise Edition</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-internal_padding py-2 bg-secondary-fixed-dim/20 border-l-2 border-primary text-on-primary-fixed text-white hover:bg-surface-container-highest transition-colors cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined fill text-[20px] w-[32px] text-center" data-icon="dashboard">dashboard</span>
+<span class="font-title-md text-title-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-internal_padding py-2 text-on-surface-variant text-slate-300 hover:bg-surface-container-highest hover:text-white transition-colors cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] w-[32px] text-center" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-internal_padding py-2 text-on-surface-variant text-slate-300 hover:bg-surface-container-highest hover:text-white transition-colors cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] w-[32px] text-center" data-icon="fact_check">fact_check</span>
+<span class="font-body-md text-body-md">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-internal_padding py-2 text-on-surface-variant text-slate-300 hover:bg-surface-container-highest hover:text-white transition-colors cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] w-[32px] text-center" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-internal_padding py-2 text-on-surface-variant text-slate-300 hover:bg-surface-container-highest hover:text-white transition-colors cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] w-[32px] text-center" data-icon="backup">backup</span>
+<span class="font-body-md text-body-md">Backup</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-slate-700">
+<a class="flex items-center gap-3 px-internal_padding py-2 text-on-surface-variant text-slate-300 hover:bg-surface-container-highest hover:text-white transition-colors cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] w-[32px] text-center" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-sidebar_width flex-1 flex flex-col h-screen overflow-hidden main-canvas-bg">
+<!-- TopAppBar -->
+<header class="h-row_height_standard w-full sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-container_padding shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="font-headline text-headline text-on-surface font-bold tracking-tight">Dashboard</h2>
+</div>
+<div class="flex items-center gap-panel_gap">
+<!-- Current Date/Time -->
+<div class="font-mono-data text-mono-data text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span id="current-datetime">Oct 24, 2023 - 09:41 AM</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1 rounded hover:bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1 rounded hover:bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-2 cursor-pointer hover:bg-surface-container-low p-1 rounded transition-colors pr-2">
+<img alt="User Profile" class="w-6 h-6 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot portrait of an administrator in a corporate setting, soft lighting, neutral background, high resolution, minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmEybbuRE2UDi1t5XpW6lXsriL5y5-MnXpcQls3eL9vI629aVohLeOf4RlHfCkq48amkI1HcLO2yfsVFIp572kpiskSdBWBGpkDLqWJ9MU0Xd_GmTw19Ntzumy_jxdAVs3AMKrhDjK9XoZgfyjq4inQQP8dzA_W3i4kYl1HXu20faDdFqAHI3KLO6z156BVrhKAfQosZ_hK_B6zEpv9YD-1dU6OYeVzdKMemD5jnFzGzhC9ZLfygvBNQ"/>
+<span class="font-title-md text-title-md text-on-surface">Admin</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="flex-1 overflow-y-auto p-container_padding">
+<div class="mb-6 flex justify-between items-end">
+<div>
+<h1 class="font-display text-display text-on-background">Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Welcome back, Admin. Here is the overview for today.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-transparent border border-[#cbd5e1] text-[#0f172a] h-[32px] px-4 rounded-[4px] font-title-md text-title-md hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+<button class="bg-[#3b82f6] text-white h-[32px] px-4 rounded-[4px] font-title-md text-title-md hover:bg-blue-600 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Record Manual Entry
+                    </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-panel_gap mb-6">
+<!-- Stat 1: Employees -->
+<div class="card-bg rounded-lg p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Total Employees</span>
+<span class="material-symbols-outlined text-outline">group</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-display font-semibold text-on-surface">42</span>
+</div>
+</div>
+<!-- Stat 2: Present -->
+<div class="card-bg rounded-lg p-4 flex flex-col justify-between border-l-4 border-l-[#22c55e]">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Present Today</span>
+<span class="material-symbols-outlined text-[#22c55e]">how_to_reg</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-display font-semibold text-on-surface">35</span>
+<span class="font-body-sm text-body-sm text-[#22c55e] flex items-center mb-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span> 2%
+                        </span>
+</div>
+</div>
+<!-- Stat 3: Absent -->
+<div class="card-bg rounded-lg p-4 flex flex-col justify-between border-l-4 border-l-[#ef4444]">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Absent Today</span>
+<span class="material-symbols-outlined text-[#ef4444]">person_off</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-display font-semibold text-on-surface">7</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center mb-1">
+                            (3 on leave)
+                        </span>
+</div>
+</div>
+<!-- Stat 4: Attendance -->
+<div class="card-bg rounded-lg p-4 flex flex-col justify-between border-l-4 border-l-[#3b82f6]">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Overall Attendance</span>
+<span class="material-symbols-outlined text-[#3b82f6]">percent</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-display font-semibold text-on-surface">83%</span>
+<div class="w-full bg-surface-variant h-1.5 rounded-full ml-2 mb-2 overflow-hidden flex-1">
+<div class="bg-[#3b82f6] h-full" style="width: 83%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-12 gap-panel_gap">
+<!-- Recent Activity Table (Spans 8 columns) -->
+<div class="col-span-12 lg:col-span-8 card-bg rounded-lg overflow-hidden flex flex-col">
+<div class="bg-[#f8fafc] px-4 py-3 border-b border-[#cbd5e1] flex justify-between items-center">
+<h3 class="font-title-md text-title-md text-on-surface">Recent Attendance Activity</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-[16px] text-outline">search</span>
+<input class="pl-8 h-[28px] w-[200px] text-[13px] border-[#cbd5e1] rounded focus:border-[#3b82f6] focus:ring-1 focus:ring-[#3b82f6] outline-none" placeholder="Search ID or Name..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left dense-table font-mono-data text-mono-data border-collapse">
+<thead>
+<tr class="bg-[#f8fafc] text-on-surface-variant font-label-caps text-label-caps border-b border-[#cbd5e1]">
+<th class="w-16">EMP ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Time In</th>
+<th>Status</th>
+<th class="text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<tr class="border-b border-[#f1f5f9] hover:bg-[#f8fafc] transition-colors">
+<td class="text-outline">1042</td>
+<td class="font-title-md">Sarah Jenkins</td>
+<td>Engineering</td>
+<td>08:42 AM</td>
+<td>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-[#22c55e]"></div>
+                                            Present
+                                        </div>
+</td>
+<td class="text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#f1f5f9] hover:bg-[#f8fafc] transition-colors">
+<td class="text-outline">1055</td>
+<td class="font-title-md">Marcus Thorne</td>
+<td>Design</td>
+<td>08:55 AM</td>
+<td>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-[#22c55e]"></div>
+                                            Present
+                                        </div>
+</td>
+<td class="text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#f1f5f9] hover:bg-[#f8fafc] transition-colors">
+<td class="text-outline">1012</td>
+<td class="font-title-md">Elena Rodriguez</td>
+<td>Marketing</td>
+<td class="text-outline">--:--</td>
+<td>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-[#ef4444]"></div>
+                                            Absent
+                                        </div>
+</td>
+<td class="text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#f1f5f9] hover:bg-[#f8fafc] transition-colors">
+<td class="text-outline">1088</td>
+<td class="font-title-md">David Kim</td>
+<td>Engineering</td>
+<td>09:12 AM</td>
+<td>
+<div class="flex items-center gap-1.5 text-[#b75b00]">
+<div class="w-2 h-2 rounded-full bg-[#b75b00]"></div>
+                                            Late
+                                        </div>
+</td>
+<td class="text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#f1f5f9] hover:bg-[#f8fafc] transition-colors">
+<td class="text-outline">1034</td>
+<td class="font-title-md">Anita Patel</td>
+<td>HR</td>
+<td class="text-outline">--:--</td>
+<td>
+<div class="flex items-center gap-1.5 text-[#0058be]">
+<div class="w-2 h-2 rounded-full bg-[#0058be]"></div>
+                                            On Leave
+                                        </div>
+</td>
+<td class="text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-[#f8fafc] px-4 py-2 border-t border-[#cbd5e1] flex justify-between items-center text-[12px] text-outline">
+<span>Showing 5 of 42 records</span>
+<div class="flex gap-2">
+<button class="px-2 py-1 border border-[#cbd5e1] rounded hover:bg-surface-variant bg-white disabled:opacity-50" disabled="">Prev</button>
+<button class="px-2 py-1 border border-[#cbd5e1] rounded hover:bg-surface-variant bg-white">Next</button>
+</div>
+</div>
+</div>
+<!-- Right Side Panel (Spans 4 columns) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-panel_gap">
+<!-- Quick Actions -->
+<div class="card-bg rounded-lg p-4">
+<h3 class="font-title-md text-title-md text-on-surface mb-3 border-b border-[#f1f5f9] pb-2">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex flex-col items-center justify-center p-3 border border-[#cbd5e1] rounded hover:border-[#3b82f6] hover:bg-surface-container-low transition-colors text-on-surface gap-1">
+<span class="material-symbols-outlined text-primary">person_add</span>
+<span class="font-label-caps text-label-caps">Add Leave</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 border border-[#cbd5e1] rounded hover:border-[#3b82f6] hover:bg-surface-container-low transition-colors text-on-surface gap-1">
+<span class="material-symbols-outlined text-primary">edit_calendar</span>
+<span class="font-label-caps text-label-caps">Edit Shift</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 border border-[#cbd5e1] rounded hover:border-[#3b82f6] hover:bg-surface-container-low transition-colors text-on-surface gap-1">
+<span class="material-symbols-outlined text-primary">summarize</span>
+<span class="font-label-caps text-label-caps">Daily Report</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 border border-[#cbd5e1] rounded hover:border-[#3b82f6] hover:bg-surface-container-low transition-colors text-on-surface gap-1">
+<span class="material-symbols-outlined text-primary">settings_applications</span>
+<span class="font-label-caps text-label-caps">Config</span>
+</button>
+</div>
+</div>
+<!-- System Status -->
+<div class="card-bg rounded-lg p-4 flex-1">
+<h3 class="font-title-md text-title-md text-on-surface mb-3 border-b border-[#f1f5f9] pb-2">System Status</h3>
+<ul class="space-y-3 font-mono-data text-mono-data">
+<li class="flex justify-between items-center">
+<span class="text-outline">Biometric Sync</span>
+<span class="flex items-center gap-1 text-[#22c55e]"><span class="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span> Online</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="text-outline">Last DB Backup</span>
+<span class="text-on-surface">Today, 02:00 AM</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="text-outline">Active Sessions</span>
+<span class="text-on-surface">3 Admin(s)</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to update time
+        function updateTime() {
+            const now = new Date();
+            const options = { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true };
+            document.getElementById('current-datetime').textContent = now.toLocaleString('en-US', options).replace(',', ' -');
+        }
+        setInterval(updateTime, 60000); // Update every minute
+        updateTime(); // Initial call
+    </script>
+</body></html>

@@ -10,6 +10,8 @@ class AdminUser:
 
     username: str
     password_hash: str
+    security_question: str = None
+    security_answer_hash: str = None
 
     def validate(self) -> None:
         """Validates the admin user credentials format.

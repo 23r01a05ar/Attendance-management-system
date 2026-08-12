@@ -36,7 +36,9 @@ CREATE TABLE IF NOT EXISTS leave_records (
 -- 4. Admin Users Table (credentials)
 CREATE TABLE IF NOT EXISTS admin_users (
     username TEXT PRIMARY KEY,
-    password_hash TEXT NOT NULL
+    password_hash TEXT NOT NULL,
+    security_question TEXT,
+    security_answer_hash TEXT
 );
 
 -- 5. Audit Log Table (security compliance & edit tracking)
@@ -54,3 +56,4 @@ CREATE INDEX IF NOT EXISTS idx_attendance_employee_date ON attendance_records (e
 CREATE INDEX IF NOT EXISTS idx_leave_date ON leave_records (date);
 CREATE INDEX IF NOT EXISTS idx_leave_employee_date ON leave_records (employee_id, date);
 CREATE INDEX IF NOT EXISTS idx_employees_active ON employees (is_active);
+CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON audit_log (timestamp);

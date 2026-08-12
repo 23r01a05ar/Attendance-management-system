@@ -15,7 +15,6 @@ class IEmployeeRepository(ABC):
         Args:
             employee: The Employee entity to add.
         """
-        pass
 
     @abstractmethod
     def update(self, employee: Employee) -> None:
@@ -24,7 +23,6 @@ class IEmployeeRepository(ABC):
         Args:
             employee: The Employee entity with updated details.
         """
-        pass
 
     @abstractmethod
     def delete(self, employee_id: str) -> None:
@@ -33,7 +31,6 @@ class IEmployeeRepository(ABC):
         Args:
             employee_id: The unique ID of the employee to delete.
         """
-        pass
 
     @abstractmethod
     def get_by_id(self, employee_id: str) -> Optional[Employee]:
@@ -45,7 +42,6 @@ class IEmployeeRepository(ABC):
         Returns:
             The Employee entity if found, otherwise None.
         """
-        pass
 
     @abstractmethod
     def get_all(self, include_inactive: bool = False) -> List[Employee]:
@@ -57,4 +53,7 @@ class IEmployeeRepository(ABC):
         Returns:
             A list of Employee entities.
         """
-        pass
+        
+    @abstractmethod
+    def count_active(self) -> int:
+        """Returns the total number of active employees."""

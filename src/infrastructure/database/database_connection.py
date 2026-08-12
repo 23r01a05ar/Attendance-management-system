@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from typing import Generator
 from src.core.constants import DEFAULT_DB_PATH
 from src.core.exceptions import DatabaseError
+from src.core.resource_helper import get_resource_path
 
 
 class DatabaseConnection:
@@ -38,10 +39,17 @@ class DatabaseConnection:
                 # Check if a core table already exists
                 cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='employees';")
                 if not cursor.fetchone():
-                    schema_path = os.path.join(os.path.dirname(__file__), "schema.sql")
+                    schema_path = get_resource_path("src/infrastructure/database/schema.sql")
                     with open(schema_path, "r", encoding="utf-8") as f:
                         schema_sql = f.read()
                     conn.executescript(schema_sql)
+                else:
+                    # Migration check for admin_users security fields
+                    cursor.execute("PRAGMA table_info(admin_users);")
+                    columns = [row["name"] for row in cursor.fetchall()]
+                    if "security_question" not in columns:
+                        cursor.execute("ALTER TABLE admin_users ADD COLUMN security_question TEXT;")
+                        cursor.execute("ALTER TABLE admin_users ADD COLUMN security_answer_hash TEXT;")
         except (sqlite3.Error, OSError) as e:
             raise DatabaseError(f"Database initialization failed: {e}") from e
 

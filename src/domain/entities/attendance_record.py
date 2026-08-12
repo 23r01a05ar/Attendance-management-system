@@ -31,8 +31,8 @@ class AttendanceRecord:
         except ValueError:
             raise ValidationError(f"Invalid date format: {self.date_str}. Must be YYYY-MM-DD.")
 
-        if self.status not in ("Present", "Absent"):
-            raise ValidationError(f"Invalid status: {self.status}. Must be 'Present' or 'Absent'.")
+        if self.status not in ("Present", "Absent", "Half Day"):
+            raise ValidationError(f"Invalid status: {self.status}. Must be 'Present', 'Absent', or 'Half Day'.")
 
         if self.remark:
             if not self.authorized_by or not self.authorized_by.strip():

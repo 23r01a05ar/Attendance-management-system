@@ -18,7 +18,6 @@ class IAuthRepository(ABC):
         Returns:
             The AdminUser entity if found, otherwise None.
         """
-        pass
 
     @abstractmethod
     def create_admin_user(self, admin: AdminUser) -> None:
@@ -27,4 +26,19 @@ class IAuthRepository(ABC):
         Args:
             admin: The AdminUser entity to create.
         """
-        pass
+
+    @abstractmethod
+    def has_any_admin(self) -> bool:
+        """Checks if at least one admin user exists.
+
+        Returns:
+            True if any admin exists, False otherwise.
+        """
+
+    @abstractmethod
+    def update_password(self, admin: AdminUser) -> None:
+        """Updates the password hash for an existing admin user.
+
+        Args:
+            admin: The AdminUser entity with the new password_hash.
+        """
